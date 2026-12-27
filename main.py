@@ -2,7 +2,7 @@ import speech_recognition as sr
 import webbrowser
 import pyttsx3
 import musiclibrary
-from openai import OpenAI
+
 
 engine = pyttsx3.init()
 
