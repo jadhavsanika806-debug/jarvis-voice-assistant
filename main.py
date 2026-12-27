@@ -3,25 +3,12 @@ import webbrowser
 import pyttsx3
 import musiclibrary
 
-
 engine = pyttsx3.init()
 
 
 def speak(text):
     engine.say(text)
     engine.runAndWait()
-
-
-def aiProcess(command):
-    client = OpenAI()  # reads OPENAI_API_KEY from the terminal
-    response = client.chat.completions.create(
-        model="gpt-5.6-terra",
-        messages=[
-            {"role": "system", "content": "You are Jarvis, a helpful assistant. Give short answers."},
-            {"role": "user", "content": command}
-        ]
-    )
-    return response.choices[0].message.content
 
 
 def processCommand(c):
@@ -54,8 +41,7 @@ def processCommand(c):
             speak("Song not found. Please try again.")
 
     else:
-        # Let OpenAI handle the request
-        speak(aiProcess(c))
+        speak("Sorry, I don't know that command")
 
 
 # ================= MAIN LOOP =================
